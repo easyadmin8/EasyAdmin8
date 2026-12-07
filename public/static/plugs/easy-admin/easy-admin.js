@@ -508,6 +508,29 @@ define(["jquery", "tableSelect", "switchSelect", "miniTheme", "xmSelect", "lazyl
                             laydate.render({type: ncV.timeType, elem: '[name="' + ncV.fieldAlias + '"]'});
                         }
                     });
+
+                    let searchFieldset = document.getElementById('searchFieldset_' + tableId);
+                    if (searchFieldset) {
+                        $(searchFieldset).on('click', 'input[lay-key]', function () {
+                            let input = this;
+                            if (input.laydateWatching || !document.querySelector('.layui-laydate')) return; // 已监听或本次是关闭面板
+                            input.laydateWatching = true;
+                            let last = '';
+                            (function watch() {
+                                if (!document.querySelector('.layui-laydate')) {
+                                    input.laydateWatching = false; // 面板已关闭，停止监听
+                                    return;
+                                }
+                                let rect = input.getBoundingClientRect();
+                                let signature = Math.round(rect.left) + ',' + Math.round(rect.top);
+                                if (signature !== last) {
+                                    last = signature;
+                                    window.dispatchEvent(new Event('resize'));
+                                }
+                                requestAnimationFrame(watch);
+                            })();
+                        });
+                    }
                 }
             },
             renderSwitch: function (cols, tableInit, tableId, modifyReload) {

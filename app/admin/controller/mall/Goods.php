@@ -97,7 +97,7 @@ EOF;
             $this->success('success', compact('choices'));
         }
         try {
-            $response = AgentService::make()->setInstructions('你现在是一位资深的海外电商产品经理，请直接给出符合要求的产品建议，请勿给出任何提问')->chat(new UserMessage($message));
+            $response = AgentService::make()->setThreadId('chat_id')->setInstructions('你现在是一位资深的海外电商产品经理，请直接给出符合要求的产品建议，请勿给出任何提问')->chat(new UserMessage($message));
             $choices  = [['message' => [
                 'role'    => 'assistant',
                 'content' => $response->getMessage()->getContent(),

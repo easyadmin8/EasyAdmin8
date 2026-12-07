@@ -848,7 +848,7 @@ body { background-color: var(--ea-bg); color: var(--ea-text); }
 .layuimini-container .layui-laypage a:hover { color: var(--ea-primary) !important; border-color: var(--ea-primary) !important; }
 .layuimini-container .layui-laypage .layui-laypage-curr { margin: 0 2px !important; background: transparent !important; }
 .layuimini-container .layui-laypage .layui-laypage-curr .layui-laypage-em {
-    border-radius: 0 !important;
+    border-radius: 30px !important;
     background-color: var(--ea8-theme-main-color) !important;
 }
 
@@ -1109,7 +1109,7 @@ body { background-color: var(--ea-bg); color: var(--ea-text); }
 }
 .layui-btn-primary.layui-btn:hover {
     border-color: var(--ea8-theme-main-color);
-    color: var(--ea8-theme-main-color);
+    color: #FFFFFF;
 }
 
 /* 弹层确认按钮 */
