@@ -1385,8 +1385,13 @@ define(["jquery", "tableSelect", "switchSelect", "miniTheme", "xmSelect", "lazyl
                     })
                 })
                 if (Object.keys(init.xmSelectModel).length > 0) {
-                    $.each(init.xmSelectModel, function (index, value) {
-                        init.xmSelectModel[index].setValue([formatFilter[index] || ''])
+                    $.each(init.xmSelectModel, function (index, xmSelectModel) {
+                        // 读取列配置的 searchValue，恢复 xmSelect 默认选中值
+                        let defaultValue = $('#c-' + index).data('search-value') || [];
+                        if (!Array.isArray(defaultValue)) {
+                            defaultValue = defaultValue === '' ? [] : defaultValue.toString().split(',');
+                        }
+                        xmSelectModel.setValue(defaultValue);
                     })
                 }
                 table.reload(tableId, {
