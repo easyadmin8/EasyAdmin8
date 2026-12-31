@@ -964,6 +964,15 @@ define(["jquery", "tableSelect", "switchSelect", "miniTheme", "xmSelect", "lazyl
                             formatOp[key] = op;
                         }
                     });
+
+                    $.each(init.xmSelectModel, function (index, model) {
+                        let val = model.getValue('valueStr');
+                        if (val !== '') {
+                            formatFilter[index] = val;
+                            formatOp[index] = $('#c-' + index).attr('data-search-op') || 'in';
+                        }
+                    });
+
                     table.reload(tableId, {
                         page: {
                             curr: 1
