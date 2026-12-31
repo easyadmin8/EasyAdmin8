@@ -10,4 +10,4 @@
 // +----------------------------------------------------------------------
 use think\facade\Route;
 
-Route::any('install', '\app\index\controller\Install@index');
+Route::any('install', [\app\index\controller\Install::class, 'index']);
